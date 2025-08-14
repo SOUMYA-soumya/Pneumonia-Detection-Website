@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumonia Detection from Chest X-Ray</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1200x600/a0aec0/ffffff?text=Chest+X-Ray+Banner');
+            background-size: cover;
+            background-position: center;
+        }
+        .progress-bar-inner {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-blue-600">
+                X-Ray Pneumonia Scan
+            </div>
+            <div>
+                <a href="#about-pneumonia" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md">About Pneumonia</a>
+                <a href="#about-model" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md">About the Model</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section text-white py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">AI-Powered Pneumonia Detection</h1>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Upload a chest X-ray image to get an instant analysis from our advanced detection model.</p>
+                <div class="flex justify-center">
+                    <label for="xray-upload" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full cursor-pointer transition duration-300 transform hover:scale-105">
+                        Upload X-Ray Image
+                    </label>
+                    <input type="file" id="xray-upload" class="hidden" accept="image/png, image/jpeg, image/dicom">
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section (Initially Hidden) -->
+        <section id="results-section" class="hidden py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-10">Analysis Results</h2>
+                <div class="flex flex-col md:flex-row gap-8 items-center justify-center">
+                    <!-- Image Preview -->
+                    <div class="w-full md:w-1/3">
+                        <img id="image-preview" src="#" alt="Uploaded X-Ray" class="rounded-lg shadow-lg w-full h-auto object-cover">
+                    </div>
+                    <!-- Analysis Details -->
+                    <div class="w-full md:w-1/2">
+                        <div id="loader" class="text-center">
+                             <div class="flex justify-center items-center space-x-2">
+                                <div class="w-4 h-4 rounded-full bg-blue-600 animate-pulse"></div>
+                                <div class="w-4 h-4 rounded-full bg-blue-600 animate-pulse [animation-delay:0.2s]"></div>
+                                <div class="w-4 h-4 rounded-full bg-blue-600 animate-pulse [animation-delay:0.4s]"></div>
+                            </div>
+                            <p class="mt-4 text-lg text-gray-600">Analyzing image... Please wait.</p>
+                        </div>
+
+                        <div id="analysis-content" class="hidden">
+                            <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                                <h3 class="text-xl font-semibold mb-4">Detection Summary</h3>
+                                <div class="mb-4">
+                                    <p class="text-lg font-medium">Pneumonia Confidence:</p>
+                                    <p id="pneumonia-percentage" class="text-4xl font-bold text-red-500">--%</p>
+                                    <p id="prediction-message" class="text-sm text-gray-500 mt-1"></p>
+                                </div>
+                                <div>
+                                    <p class="text-lg font-medium mb-2">Model Accuracy Score:</p>
+                                    <div class="w-full bg-gray-200 rounded-full h-6">
+                                        <div id="accuracy-bar" class="bg-gradient-to-r from-green-400 to-blue-500 h-6 rounded-full flex items-center justify-center text-white font-bold text-sm progress-bar-inner">
+                                            <span id="accuracy-score">--%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                             <p class="text-xs text-gray-500 mt-4 italic">
+                                **Disclaimer:** This tool is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. The "Model Accuracy Score" reflects the model's performance on its test dataset, not the accuracy of this specific prediction.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Pneumonia Section -->
+        <section id="about-pneumonia" class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-10">About Pneumonia</h2>
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                    <p class="text-lg mb-4">Pneumonia is an infection that inflames the air sacs in one or both lungs. The air sacs may fill with fluid or pus, causing cough with phlegm or pus, fever, chills, and difficulty breathing. A variety of organisms, including bacteria, viruses and fungi, can cause pneumonia.</p>
+                    <p class="text-lg">Chest X-rays are a common diagnostic tool used by medical professionals to identify the inflammation in the lungs associated with pneumonia. Early detection and treatment are crucial for preventing serious complications.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About the Model Section -->
+        <section id="about-model" class="py-16 bg-gray-100">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-10">About the Detection Model</h2>
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                    <p class="text-lg mb-4">
+                        This pneumonia detection model is a Multi-Layer Perceptron (MLP) built using PyTorch. It was trained on the "Chest X-Ray Images (Pneumonia)" dataset available on Kaggle. The model architecture is designed to effectively learn features from the X-ray images for classification.
+                    </p>
+                    <p class="text-lg">
+                        After training, the model achieved a test accuracy of 78.04%. This project demonstrates the potential of using deep learning for medical image analysis. The live API for this model is hosted on Hugging Face Spaces.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 Soumya. All Rights Reserved.</p>
+            <p>This project is for demonstration purposes. <a href="https://github.com/your-username" class="text-blue-400 hover:underline">View on GitHub</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Get references to the DOM elements
+        const uploadInput = document.getElementById('xray-upload');
+        const resultsSection = document.getElementById('results-section');
+        const imagePreview = document.getElementById('image-preview');
+        const loader = document.getElementById('loader');
+        const analysisContent = document.getElementById('analysis-content');
+        const pneumoniaPercentage = document.getElementById('pneumonia-percentage');
+        const predictionMessage = document.getElementById('prediction-message');
+        const accuracyBar = document.getElementById('accuracy-bar');
+        const accuracyScore = document.getElementById('accuracy-score');
+
+        // The URL for your live model on Hugging Face Spaces
+        const API_URL = "https://sou-mya-pneumonia-detector.hf.space/predict"; 
+
+        // Listen for when a file is selected
+        uploadInput.addEventListener('change', async (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                // --- 1. Display the uploaded image ---
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+
+                // --- 2. Show the results section and loader ---
+                resultsSection.classList.remove('hidden');
+                loader.classList.remove('hidden');
+                analysisContent.classList.add('hidden');
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+                // --- 3. Get a real prediction from the model API ---
+                try {
+                    const formData = new FormData();
+                    formData.append('file', file);
+
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        body: formData,
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API request failed`);
+                    }
+
+                    const data = await response.json();
+                    updateResultsUI(data);
+
+                } catch (error) {
+                    console.error("Error fetching prediction:", error);
+                    predictionMessage.textContent = "Sorry, the analysis server could not be reached.";
+                    pneumoniaPercentage.textContent = "Error";
+                    pneumoniaPercentage.classList.add('text-red-500');
+                } finally {
+                    loader.classList.add('hidden');
+                    analysisContent.classList.remove('hidden');
+                }
+            }
+        });
+
+        /**
+         * Updates the UI with the prediction results from the API.
+         */
+        function updateResultsUI(data) {
+            if (data.error) {
+                predictionMessage.textContent = `Error: ${data.error}`;
+                pneumoniaPercentage.textContent = "Error";
+                return;
+            }
+
+            const confidence = parseFloat(data.confidence).toFixed(2);
+            const prediction = data.prediction;
+
+            pneumoniaPercentage.textContent = `${confidence}%`;
+            
+            if (prediction.toLowerCase() === 'pneumonia') {
+                predictionMessage.textContent = `Model Prediction: PNEUMONIA`;
+                pneumoniaPercentage.classList.remove('text-green-500');
+                pneumoniaPercentage.classList.add('text-red-500');
+            } else {
+                predictionMessage.textContent = `Model Prediction: NORMAL`;
+                pneumoniaPercentage.classList.remove('text-red-500');
+                pneumoniaPercentage.classList.add('text-green-500');
+            }
+
+            // This is your model's test accuracy from your notebook.
+            const modelTestAccuracy = 78.04; 
+            accuracyScore.textContent = `${modelTestAccuracy}%`;
+            accuracyBar.style.width = `${modelTestAccuracy}%`;
+        }
+    </script>
+</body>
+</html>
